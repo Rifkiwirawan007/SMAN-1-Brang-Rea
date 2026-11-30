@@ -4,14 +4,15 @@
  * - editor: konten saja (berita, agenda, prestasi, ekskul, galeri, halaman), tanpa pengaturan sekolah,
  *   pesan masuk, statistik, akun pengguna, dan log aktivitas.
  */
-export type Peran = "admin" | "editor" | "guru" | "bk";
+export type Peran = "admin" | "editor" | "guru" | "bk" | "osis";
 
-export const LABEL_PERAN: Record<Peran, string> = { admin: "Admin", editor: "Editor", guru: "Guru", bk: "Guru BK" };
+export const LABEL_PERAN: Record<Peran, string> = { admin: "Admin", editor: "Editor", guru: "Guru", bk: "Guru BK", osis: "Pengelola bank soal" };
 export const KET_PERAN: Record<Peran, string> = {
   admin: "Semua fitur, termasuk info sekolah, pesan masuk, statistik, akun, dan log aktivitas.",
   editor: "Kelola konten: berita, agenda, prestasi, ekskul, galeri, dan isi halaman.",
   guru: "Absensi siswa saja: scan QR kartu siswa, absen kelas per jam pelajaran, ubah status (sakit/izin/alpa), izin keluar siswa, catat poin pelanggaran, dan kelola data siswa.",
   bk: "Laporan siswa (membaca laporan perundungan/masalah, menindaklanjuti, membalas pelapor) dan poin pelanggaran tata tertib.",
+  osis: "Bank soal saja: unggah, ubah, dan hapus soal ujian (PDF/foto). Cocok untuk pengurus OSIS. Tanpa akses data siswa.",
 };
 
 /** Admin dan editor: pengelola konten situs. */
@@ -26,7 +27,8 @@ const POIN: Peran[] = ["admin", "guru", "bk"];
 /** Kunci modul/halaman dashboard → peran yang boleh membuka. */
 export const AKSES: Record<string, Peran[]> = {
   ringkasan: SEMUA,
-  akun: ["admin", "editor", "guru", "bk"],
+  akun: ["admin", "editor", "guru", "bk", "osis"],
+  "bank-soal": ["admin", "osis"],
   absensi: ABSENSI,
   "absen-kelas": ABSENSI,
   jadwal: ADMIN,

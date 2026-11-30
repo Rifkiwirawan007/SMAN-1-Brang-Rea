@@ -177,7 +177,7 @@ export function SiteHeader() {
             <nav aria-label="Menu utama">
               <ul className="flex items-center gap-1">
                 {MENU_UTAMA.map((m) => {
-                  const on = aktif(m.href);
+                  const on = m.tanpaHalaman ? !!m.anak?.some((a) => aktif(a.href)) : aktif(m.href);
                   if (!m.anak) {
                     return (
                       <li key={m.href}>
@@ -242,10 +242,12 @@ export function SiteHeader() {
               <div className="flex flex-col items-start">
                 <p className="text-h3">{m.label}</p>
                 <p className="mt-3 max-w-[38ch] text-ink-2">{m.ringkas}</p>
-                <Link href={m.href} className="btn-pill mt-6" onClick={() => setBuka(null)}>
-                  Buka halaman {m.label.toLowerCase()}
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
+                {!m.tanpaHalaman && (
+                  <Link href={m.href} className="btn-pill mt-6" onClick={() => setBuka(null)}>
+                    Buka halaman {m.label.toLowerCase()}
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                )}
               </div>
               <ul className="grid grid-cols-2 gap-x-6 gap-y-1 xl:grid-cols-3">
                 {m.anak!.map((a) => (
@@ -312,11 +314,13 @@ export function SiteHeader() {
                       <ChevronDown size={20} aria-hidden="true" className="chev" />
                     </button>
                     <ul hidden={laciBuka !== m.label} className="pb-4">
-                      <li>
-                        <Link href={m.href} onClick={() => setLaci(false)} className="block py-2 font-medium text-brand">
-                          Semua tentang {m.label.toLowerCase()}
-                        </Link>
-                      </li>
+                      {!m.tanpaHalaman && (
+                        <li>
+                          <Link href={m.href} onClick={() => setLaci(false)} className="block py-2 font-medium text-brand">
+                            Semua tentang {m.label.toLowerCase()}
+                          </Link>
+                        </li>
+                      )}
                       {m.anak.map((a) => (
                         <li key={a.href}>
                           <Link href={a.href} onClick={() => setLaci(false)} className="block py-2 text-ink-2">

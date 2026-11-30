@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { ambilBerita } from "@/lib/konten/baca";
 import { URL_SITUS } from "@/lib/situs-url";
 
-const HALAMAN = ["", "/profil", "/akademik", "/kesiswaan", "/berita", "/galeri", "/spmb", "/kontak", "/cek-absen", "/lapor"];
+const HALAMAN = ["", "/profil", "/akademik", "/kesiswaan", "/berita", "/galeri", "/spmb", "/kontak", "/cek-absen", "/cek-kelulusan", "/bank-soal", "/lapor"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const berita = await ambilBerita();

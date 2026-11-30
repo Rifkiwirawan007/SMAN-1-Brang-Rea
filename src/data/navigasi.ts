@@ -4,6 +4,8 @@ export type MenuNav = {
   href: string;
   ringkas: string;
   anak?: TautanNav[];
+  /** Menu kumpulan tautan tanpa halaman induk sendiri (mis. Layanan siswa). */
+  tanpaHalaman?: boolean;
 };
 
 export const MENU_UTAMA: MenuNav[] = [
@@ -46,6 +48,18 @@ export const MENU_UTAMA: MenuNav[] = [
       { label: "Lapor ke guru BK", href: "/lapor", ket: "Perundungan, kekerasan, masalah lain" },
     ],
   },
+  {
+    label: "Layanan siswa",
+    href: "/layanan-siswa",
+    tanpaHalaman: true,
+    ringkas: "Layanan daring untuk siswa dan orang tua: cek absensi, cek kelulusan, bank soal, dan lapor ke guru BK.",
+    anak: [
+      { label: "Cek absensi", href: "/cek-absen", ket: "Kehadiran dan poin pelanggaran" },
+      { label: "Cek kelulusan", href: "/cek-kelulusan", ket: "Hasil kelulusan kelas XII" },
+      { label: "Bank soal", href: "/bank-soal", ket: "Soal STS, SAS, dan SAT tahun lalu" },
+      { label: "Lapor ke guru BK", href: "/lapor", ket: "Perundungan, kekerasan, masalah lain" },
+    ],
+  },
   { label: "Berita", href: "/berita", ringkas: "Berita, pengumuman, dan agenda sekolah." },
   { label: "Galeri", href: "/galeri", ringkas: "Potret kegiatan sekolah." },
 ];
@@ -53,8 +67,5 @@ export const MENU_UTAMA: MenuNav[] = [
 export const MENU_ATAS: TautanNav[] = [
   { label: "Kalender akademik", href: "/akademik#kalender" },
   { label: "Pengumuman", href: "/berita#pengumuman" },
-  { label: "Cek absensi", href: "/cek-absen" },
-  { label: "Cek kelulusan", href: "/cek-kelulusan" },
-  { label: "Lapor ke BK", href: "/lapor" },
   { label: "Kontak", href: "/kontak" },
 ];

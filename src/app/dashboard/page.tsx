@@ -55,7 +55,9 @@ export default async function Ringkasan({ searchParams }: PageProps<"/dashboard"
   const p = await wajibMasuk();
   // Akun guru / guru BK hanya mengurus satu bagian: langsung ke halamannya.
   if (!boleh(p.peran, "ringkasan")) {
-    redirect(boleh(p.peran, "absensi") ? "/dashboard/absensi" : boleh(p.peran, "laporan") ? "/dashboard/laporan" : "/dashboard/akun");
+    redirect(
+      boleh(p.peran, "absensi") ? "/dashboard/absensi" : boleh(p.peran, "laporan") ? "/dashboard/laporan" : boleh(p.peran, "bank-soal") ? "/dashboard/bank-soal" : "/dashboard/akun",
+    );
   }
   const admin = boleh(p.peran, "pesan");
   const sp = await searchParams;

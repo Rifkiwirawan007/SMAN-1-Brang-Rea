@@ -22,6 +22,7 @@ import {
   Menu,
   ShieldAlert,
   Scale,
+  Library,
   UserCog,
   UserRound,
   UsersRound,
@@ -61,6 +62,7 @@ function susunNav(peran: Peran, pesanBaru: number, laporanBaru: number): { judul
       item: [
         { href: "/dashboard/poin", label: "Poin pelanggaran", ikon: Scale, kunci: "poin" },
         { href: "/dashboard/laporan", label: "Laporan siswa", ikon: ShieldAlert, kunci: "laporan", lencana: laporanBaru },
+        { href: "/dashboard/bank-soal", label: "Bank soal", ikon: Library, kunci: "bank-soal" },
       ],
     },
     { judul: "Konten", item: [...dariModul("Konten"), { href: "/dashboard/media", label: "Pustaka foto", ikon: FolderOpen, kunci: "media" }] },

@@ -8,7 +8,7 @@ import type { Sekolah } from "@/lib/konten/tipe";
 import { WordmarkFooter } from "@/components/ui/wordmark-footer";
 
 const KOLOM = [
-  ...MENU_UTAMA.filter((m) => m.anak).map((m) => ({
+  ...MENU_UTAMA.filter((m) => m.anak && !m.tanpaHalaman).map((m) => ({
     judul: m.label,
     tautan: [{ label: `Halaman ${m.label.toLowerCase()}`, href: m.href }, ...m.anak!],
   })),
@@ -20,6 +20,9 @@ const KOLOM = [
       { label: "Agenda", href: "/berita#agenda" },
       { label: "Galeri", href: "/galeri" },
       { label: "SPMB", href: "/spmb" },
+      { label: "Cek absensi", href: "/cek-absen" },
+      { label: "Cek kelulusan", href: "/cek-kelulusan" },
+      { label: "Bank soal", href: "/bank-soal" },
       { label: "Kontak", href: "/kontak" },
     ],
   },
