@@ -23,6 +23,7 @@ import {
   ShieldAlert,
   Scale,
   Library,
+  MonitorCheck,
   UserCog,
   UserRound,
   UsersRound,
@@ -46,7 +47,12 @@ function susunNav(peran: Peran, pesanBaru: number, laporanBaru: number): { judul
       .map((m) => ({ href: `/dashboard/${m.kunci}`, label: m.label, ikon: m.ikon, kunci: m.kunci }));
 
   const grup: { judul?: string; item: ItemNav[] }[] = [
-    { item: [{ href: "/dashboard", label: "Ringkasan", ikon: LayoutDashboard, kunci: "ringkasan" }] },
+    {
+      item: [
+        { href: "/dashboard", label: "Ringkasan", ikon: LayoutDashboard, kunci: "ringkasan" },
+        { href: "/dashboard/pantauan", label: "Pantauan KBM", ikon: MonitorCheck, kunci: "pantauan" },
+      ],
+    },
     {
       judul: "Absensi",
       item: [
