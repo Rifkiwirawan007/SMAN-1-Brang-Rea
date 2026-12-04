@@ -8,6 +8,7 @@ import { bacaBankSoal, siswaBankSoal } from "@/lib/server/bank-soal";
 import { penggunaSaatIni } from "@/lib/server/pengguna";
 import { boleh } from "@/lib/cms/peran";
 import { LABEL_UJIAN, ukuranRapi } from "@/lib/bank-soal/tipe";
+import { PageHero } from "@/components/ui/page-hero";
 
 export const metadata: Metadata = { title: "Lihat soal", robots: { index: false } };
 export const instant = false;
@@ -29,6 +30,17 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
   const url = (file: string, unduh = false) => `/bank-soal/berkas/${s.id}/${file}${unduh ? "?unduh=1" : ""}`;
 
   return (
+    <>
+    <PageHero
+      judul={s.mapel}
+      teks={`${LABEL_UJIAN[s.jenis].panjang} · Kelas ${s.kelas} · Semester ${s.semester} · ${s.tahun}`}
+      gambar="/images/sekolah/banner-kelas.jpg"
+      alt="Siswa SMAN 1 Brang Rea belajar di dalam kelas"
+      posisiGambar="center 45%"
+      jejak={[{ label: "Beranda", href: "/" }, { label: "Bank soal", href: "/bank-soal" }, { label: s.mapel }]}
+    />
+    <section className="section-y" aria-label="Lihat soal">
+    <div className="container-site">
     <div className="mx-auto flex max-w-[900px] flex-col gap-6">
       <Link href="/bank-soal" className="inline-flex items-center gap-2 self-start text-sm font-medium text-brand hover:underline">
         <ArrowLeft size={16} aria-hidden="true" /> Kembali ke daftar soal
@@ -41,7 +53,7 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
           </span>
           <span className="rounded-full bg-paper-2 px-2.5 py-1 text-ink-2">Kelas {s.kelas}</span>
         </div>
-        <h1 className="mt-3 text-h3 text-ink">{s.mapel}</h1>
+        <h2 className="mt-3 text-h3 text-ink">{s.mapel}</h2>
         <p className="mt-1 text-ink-2">
           Semester {s.semester} · Tahun ajaran {s.tahun}
         </p>
@@ -90,17 +102,16 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
         )}
       </div>
     </div>
+    </div>
+    </section>
+    </>
   );
 }
 
 export default function HalamanLihatSoal(props: PageProps<"/bank-soal/[id]">) {
   return (
-    <section className="section-y pt-32 md:pt-40" aria-label="Lihat soal">
-      <div className="container-site">
-        <Suspense fallback={<div className="mx-auto h-[300px] max-w-[900px] animate-pulse rounded-[18px] bg-paper-2" />}>
-          <Isi params={props.params} />
-        </Suspense>
-      </div>
-    </section>
+    <Suspense fallback={<div className="mx-auto mt-40 h-[300px] max-w-[900px] animate-pulse rounded-[18px] bg-paper-2" />}>
+      <Isi params={props.params} />
+    </Suspense>
   );
 }
